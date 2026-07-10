@@ -1,0 +1,82 @@
+@model EvFi_Sistema_de_Gestión_de_Peluquería.Models.ClientesModel
+
+@{
+    ViewData["Title"] = "Editar Cliente";
+}
+
+<div class="page-header mb-4">
+    <div>
+        <h1>Editar Cliente</h1>
+        <p class="text-muted mb-0">
+            Actualiza la información del cliente seleccionado.
+        </p>
+    </div>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Volver
+    </a>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-7">
+        <form asp-action="Edit" class="form-card">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <input type="hidden" asp-for="ClienteId" />
+
+            <div class="form-section-title mb-4">
+                <h4>Datos del cliente</h4>
+                <span>Cliente N.º @Model.ClienteId</span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Nombre" class="control-label"></label>
+                <input asp-for="Nombre" class="form-control" />
+                <span asp-validation-for="Nombre" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Telefono" class="control-label"></label>
+                <input asp-for="Telefono" class="form-control" />
+                <span asp-validation-for="Telefono" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Email" class="control-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Genero" class="control-label"></label>
+                <select asp-for="Genero" class="form-select">
+                    <option value="">Seleccione un género</option>
+                    <option value="Femenino">Femenino</option>
+                    <option value="Masculino">Masculino</option>
+                    <option value="Otro">Otro</option>
+                </select>
+                <span asp-validation-for="Genero" class="text-danger"></span>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">
+                    Guardar cambios
+                </button>
+
+                <a asp-action="Details" asp-route-id="@Model.ClienteId" class="btn btn-secondary">
+                    Ver detalles
+                </a>
+
+                <a asp-action="Index" class="btn btn-danger">
+                    Cancelar
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

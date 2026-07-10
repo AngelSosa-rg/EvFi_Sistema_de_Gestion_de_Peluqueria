@@ -1,0 +1,73 @@
+@model EvFi_Sistema_de_Gestión_de_Peluquería.Models.ClientesModel
+
+@{
+    ViewData["Title"] = "Detalle de Cliente";
+}
+
+<div class="page-header mb-4">
+    <div>
+        <h1>Detalle de Cliente</h1>
+        <p class="text-muted mb-0">
+            Información completa del cliente registrado.
+        </p>
+    </div>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Volver
+    </a>
+</div>
+
+<div class="details-card">
+
+    <div class="details-title mb-4">
+        <h4>Información del cliente</h4>
+        <span>Cliente N.º @Model.ClienteId</span>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-6">
+            <div class="info-box">
+                <small>Nombre</small>
+                <h5>@Model.Nombre</h5>
+                <p>Cliente registrado en el sistema.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="info-box">
+                <small>Teléfono</small>
+                <h5>@Model.Telefono</h5>
+                <p>Contacto principal del cliente.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="info-box">
+                <small>Correo electrónico</small>
+                <h5>@Model.Email</h5>
+                <p>Medio de contacto digital.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="info-box">
+                <small>Género</small>
+                <h5>@Model.Genero</h5>
+                <p>Dato referencial del cliente.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="mt-4 d-flex gap-2">
+        <a asp-action="Edit" asp-route-id="@Model.ClienteId" class="btn btn-warning">
+            Editar cliente
+        </a>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Volver al listado
+        </a>
+    </div>
+
+</div>

@@ -1,0 +1,73 @@
+@model EvFi_Sistema_de_Gestión_de_Peluquería.Models.EstilistasModel
+
+@{
+    ViewData["Title"] = "Detalle de Estilista";
+}
+
+<div class="page-header mb-4">
+    <div>
+        <h1>Detalle de Estilista</h1>
+        <p class="text-muted mb-0">
+            Información completa del estilista registrado.
+        </p>
+    </div>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Volver
+    </a>
+</div>
+
+<div class="details-card">
+
+    <div class="details-title mb-4">
+        <h4>Información del estilista</h4>
+        <span>Estilista N.º @Model.EstilistaId</span>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-6">
+            <div class="info-box">
+                <small>Nombre</small>
+                <h5>@Model.Nombre</h5>
+                <p>Estilista registrado en el sistema.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="info-box">
+                <small>Especialidad</small>
+                <h5>@Model.Especialidad</h5>
+                <p>Área principal de atención profesional.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="info-box">
+                <small>Teléfono</small>
+                <h5>@Model.Telefono</h5>
+                <p>Contacto principal del estilista.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="info-box">
+                <small>Horario</small>
+                <h5>@Model.Horario</h5>
+                <p>Horario de atención disponible.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="mt-4 d-flex gap-2">
+        <a asp-action="Edit" asp-route-id="@Model.EstilistaId" class="btn btn-warning">
+            Editar estilista
+        </a>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Volver al listado
+        </a>
+    </div>
+
+</div>

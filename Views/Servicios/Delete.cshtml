@@ -1,0 +1,87 @@
+@model EvFi_Sistema_de_Gestión_de_Peluquería.Models.ServiciosModel
+
+@{
+    ViewData["Title"] = "Eliminar Servicio";
+}
+
+<div class="page-header mb-4">
+    <div>
+        <h1>Eliminar Servicio</h1>
+        <p class="text-muted mb-0">
+            Confirma si deseas eliminar este servicio del sistema.
+        </p>
+    </div>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Volver
+    </a>
+</div>
+
+<div class="delete-card">
+
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <div class="alert alert-danger rounded-4">
+        <strong>Atención:</strong> esta acción eliminará el servicio de forma permanente.
+    </div>
+
+    <div class="details-title mb-4">
+        <h4>Servicio seleccionado</h4>
+        <span>Servicio N.º @Model.ServicioId</span>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-6">
+            <div class="info-box">
+                <small>Nombre</small>
+                <h5>@Model.Nombre</h5>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="info-box">
+                <small>Precio</small>
+                <h5>$@Model.Precio.ToString("0.00")</h5>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="info-box">
+                <small>Duración</small>
+                <h5>@Model.Duracion minutos</h5>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="info-box">
+                <small>Descripción</small>
+                <h5>
+                    @if (!string.IsNullOrWhiteSpace(Model.Descripcion))
+                    {
+                        @Model.Descripcion
+                    }
+                    else
+                    {
+                        <span>Sin descripción</span>
+                    }
+                </h5>
+            </div>
+        </div>
+
+    </div>
+
+    <form asp-action="Delete" class="delete-form mt-4">
+        <input type="hidden" asp-for="ServicioId" />
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-danger">
+                Eliminar servicio
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Cancelar
+            </a>
+        </div>
+    </form>
+</div>

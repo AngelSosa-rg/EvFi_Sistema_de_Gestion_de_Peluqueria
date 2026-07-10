@@ -1,0 +1,86 @@
+@model EvFi_Sistema_de_Gestión_de_Peluquería.Models.CitasModel
+
+@{
+    ViewData["Title"] = "Detalle de Cita";
+}
+
+<div class="page-header mb-4">
+    <div>
+        <h1>Detalle de Cita</h1>
+        <p class="text-muted mb-0">
+            Información detallada de la cita registrada en el sistema.
+        </p>
+    </div>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Volver
+    </a>
+</div>
+
+<div class="details-card">
+
+    <div class="details-title mb-4">
+        <h4>Información de la cita</h4>
+        <span>Cita N.º @Model.CitaId</span>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-6">
+            <div class="info-box">
+                <small>Cliente</small>
+                <h5>@(Model.Cliente != null ? Model.Cliente.Nombre : "Cliente no asignado")</h5>
+                <p>@(Model.Cliente != null ? Model.Cliente.Telefono : "Sin teléfono")</p>
+                <p>@(Model.Cliente != null ? Model.Cliente.Email : "Sin correo")</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="info-box">
+                <small>Estilista</small>
+                <h5>@(Model.Estilista != null ? Model.Estilista.Nombre : "Estilista no asignado")</h5>
+                <p>@(Model.Estilista != null ? Model.Estilista.Especialidad : "Sin especialidad")</p>
+                <p>@(Model.Estilista != null ? Model.Estilista.Horario : "Sin horario")</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="info-box">
+                <small>Servicio</small>
+                <h5>@(Model.Servicio != null ? Model.Servicio.Nombre : "Servicio no asignado")</h5>
+                <p>
+                    Precio:
+                    <strong>
+                        @(Model.Servicio != null ? "$" + Model.Servicio.Precio.ToString("0.00") : "No definido")
+                    </strong>
+                </p>
+                <p>
+                    Duración:
+                    <strong>
+                        @(Model.Servicio != null ? Model.Servicio.Duracion + " minutos" : "No definida")
+                    </strong>
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="info-box">
+                <small>Fecha y hora</small>
+                <h5>@Model.Fecha.ToString("dd/MM/yyyy")</h5>
+                <p>Hora: <strong>@Model.Fecha.ToString("HH:mm")</strong></p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="mt-4 d-flex gap-2">
+        <a asp-action="Edit" asp-route-id="@Model.CitaId" class="btn btn-warning">
+            Editar cita
+        </a>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Volver al listado
+        </a>
+    </div>
+
+</div>

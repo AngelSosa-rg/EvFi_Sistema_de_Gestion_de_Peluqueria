@@ -1,0 +1,82 @@
+@model IEnumerable<EvFi_Sistema_de_Gestión_de_Peluquería.Models.ClientesModel>
+
+@{
+    ViewData["Title"] = "Gestión de Clientes";
+}
+
+<div class="page-header mb-4">
+    <div>
+        <h1>Gestión de Clientes</h1>
+        <p class="text-muted mb-0">
+            Administra la información principal de los clientes registrados en la peluquería.
+        </p>
+    </div>
+
+    <a asp-action="Create" class="btn btn-primary">
+        + Nuevo cliente
+    </a>
+</div>
+
+<div class="card shadow-sm border-0 rounded-4">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Teléfono</th>
+                    <th>Correo electrónico</th>
+                    <th>Género</th>
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <strong>@Html.DisplayFor(modelItem => item.Nombre)</strong>
+                            </td>
+
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Telefono)
+                            </td>
+
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Email)
+                            </td>
+
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Genero)
+                            </td>
+
+                            <td class="text-center">
+                                <a asp-action="Edit" asp-route-id="@item.ClienteId" class="btn btn-warning btn-sm">
+                                    Editar
+                                </a>
+
+                                <a asp-action="Details" asp-route-id="@item.ClienteId" class="btn btn-secondary btn-sm">
+                                    Detalles
+                                </a>
+
+                                <a asp-action="Delete" asp-route-id="@item.ClienteId" class="btn btn-danger btn-sm">
+                                    Eliminar
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="5" class="text-center py-4 text-muted">
+                            No hay clientes registrados.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

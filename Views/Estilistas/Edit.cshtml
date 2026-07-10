@@ -1,0 +1,77 @@
+@model EvFi_Sistema_de_Gestión_de_Peluquería.Models.EstilistasModel
+
+@{
+    ViewData["Title"] = "Editar Estilista";
+}
+
+<div class="page-header mb-4">
+    <div>
+        <h1>Editar Estilista</h1>
+        <p class="text-muted mb-0">
+            Actualiza la información del estilista seleccionado.
+        </p>
+    </div>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Volver
+    </a>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-7">
+        <form asp-action="Edit" class="form-card">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <input type="hidden" asp-for="EstilistaId" />
+
+            <div class="form-section-title mb-4">
+                <h4>Datos del estilista</h4>
+                <span>Estilista N.º @Model.EstilistaId</span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Nombre" class="control-label"></label>
+                <input asp-for="Nombre" class="form-control" />
+                <span asp-validation-for="Nombre" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Especialidad" class="control-label"></label>
+                <input asp-for="Especialidad" class="form-control" />
+                <span asp-validation-for="Especialidad" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Telefono" class="control-label"></label>
+                <input asp-for="Telefono" class="form-control" />
+                <span asp-validation-for="Telefono" class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Horario" class="control-label"></label>
+                <input asp-for="Horario" class="form-control" />
+                <span asp-validation-for="Horario" class="text-danger"></span>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">
+                    Guardar cambios
+                </button>
+
+                <a asp-action="Details" asp-route-id="@Model.EstilistaId" class="btn btn-secondary">
+                    Ver detalles
+                </a>
+
+                <a asp-action="Index" class="btn btn-danger">
+                    Cancelar
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

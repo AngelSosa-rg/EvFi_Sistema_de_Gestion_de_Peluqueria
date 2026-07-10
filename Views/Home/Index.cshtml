@@ -1,0 +1,256 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+
+    var totalClientes = ViewBag.TotalClientes ?? 0;
+    var totalEstilistas = ViewBag.TotalEstilistas ?? 0;
+    var totalServicios = ViewBag.TotalServicios ?? 0;
+    var totalCitas = ViewBag.TotalCitas ?? 0;
+    var proximaCita = ViewBag.ProximaCita;
+}
+
+<section class="hero-section mb-5">
+    <div class="position-relative">
+        <span class="hero-badge">Panel principal</span>
+
+        <h1 class="hero-title">Sistema de Gestión de Peluquería</h1>
+
+        <p class="hero-text">
+            Administra clientes, estilistas, servicios y citas desde una plataforma organizada,
+            moderna y fácil de utilizar.
+        </p>
+
+        <div class="mt-4 d-flex flex-wrap gap-2">
+            <a asp-controller="Citas" asp-action="Index" class="btn btn-light">
+                Ver citas
+            </a>
+
+            <a asp-controller="Citas" asp-action="Create" class="btn btn-outline-light">
+                Nueva cita
+            </a>
+
+            <a asp-controller="Clientes" asp-action="Create" class="btn btn-outline-light">
+                Nuevo cliente
+            </a>
+        </div>
+    </div>
+</section>
+
+<div class="row g-4 mb-5">
+
+    <div class="col-md-6 col-lg-3">
+        <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div>
+                <h3>@totalClientes</h3>
+                <p>Clientes registrados</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+        <div class="stat-card">
+            <div class="stat-icon">💇</div>
+            <div>
+                <h3>@totalEstilistas</h3>
+                <p>Estilistas activos</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+        <div class="stat-card">
+            <div class="stat-icon">✨</div>
+            <div>
+                <h3>@totalServicios</h3>
+                <p>Servicios disponibles</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+        <div class="stat-card">
+            <div class="stat-icon">📅</div>
+            <div>
+                <h3>@totalCitas</h3>
+                <p>Citas agendadas</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row g-4 mb-5">
+
+    <div class="col-lg-8">
+        <div class="section-title mb-3">
+            <h2>Módulos del sistema</h2>
+            <p>Accede rápidamente a las áreas principales de gestión.</p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+                <div class="dashboard-card">
+                    <div class="card-icon">👥</div>
+                    <h4>Clientes</h4>
+                    <p>Registra, consulta, edita y organiza la información de los clientes.</p>
+
+                    <div class="d-flex gap-2">
+                        <a asp-controller="Clientes" asp-action="Index" class="btn btn-primary w-100">
+                            Gestionar
+                        </a>
+                        <a asp-controller="Clientes" asp-action="Create" class="btn btn-secondary">
+                            +
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="dashboard-card">
+                    <div class="card-icon">💇</div>
+                    <h4>Estilistas</h4>
+                    <p>Administra estilistas, especialidades, teléfonos y horarios de atención.</p>
+
+                    <div class="d-flex gap-2">
+                        <a asp-controller="Estilistas" asp-action="Index" class="btn btn-primary w-100">
+                            Gestionar
+                        </a>
+                        <a asp-controller="Estilistas" asp-action="Create" class="btn btn-secondary">
+                            +
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="dashboard-card">
+                    <div class="card-icon">✨</div>
+                    <h4>Servicios</h4>
+                    <p>Controla precios, duración y descripción de cada servicio ofrecido.</p>
+
+                    <div class="d-flex gap-2">
+                        <a asp-controller="Servicios" asp-action="Index" class="btn btn-primary w-100">
+                            Gestionar
+                        </a>
+                        <a asp-controller="Servicios" asp-action="Create" class="btn btn-secondary">
+                            +
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="dashboard-card">
+                    <div class="card-icon">📅</div>
+                    <h4>Citas</h4>
+                    <p>Agenda citas relacionando cliente, estilista, servicio, fecha y hora.</p>
+
+                    <div class="d-flex gap-2">
+                        <a asp-controller="Citas" asp-action="Index" class="btn btn-primary w-100">
+                            Gestionar
+                        </a>
+                        <a asp-controller="Citas" asp-action="Create" class="btn btn-secondary">
+                            +
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="side-panel mb-4">
+            <h4>Próxima cita</h4>
+
+            @if (proximaCita != null)
+            {
+                <div class="next-appointment">
+                    <span class="appointment-date">
+                        @proximaCita.Fecha.ToString("dd/MM/yyyy HH:mm")
+                    </span>
+
+                    <h5>@proximaCita.Cliente.Nombre</h5>
+
+                    <p>
+                        Servicio: <strong>@proximaCita.Servicio.Nombre</strong>
+                    </p>
+
+                    <p>
+                        Estilista: <strong>@proximaCita.Estilista.Nombre</strong>
+                    </p>
+
+                    <a asp-controller="Citas" asp-action="Details" asp-route-id="@proximaCita.CitaId" class="btn btn-primary w-100 mt-2">
+                        Ver detalle
+                    </a>
+                </div>
+            }
+            else
+            {
+                <p class="text-muted">
+                    No hay citas registradas todavía.
+                </p>
+
+                <a asp-controller="Citas" asp-action="Create" class="btn btn-primary w-100">
+                    Crear primera cita
+                </a>
+            }
+        </div>
+
+        <div class="side-panel">
+            <h4>Acciones rápidas</h4>
+
+            <div class="quick-links">
+                <a asp-controller="Clientes" asp-action="Create">Registrar nuevo cliente</a>
+                <a asp-controller="Estilistas" asp-action="Create">Agregar estilista</a>
+                <a asp-controller="Servicios" asp-action="Create">Crear servicio</a>
+                <a asp-controller="Citas" asp-action="Create">Agendar cita</a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<section class="workflow-section mb-5">
+    <div class="section-title text-center mb-4">
+        <h2>Flujo de trabajo recomendado</h2>
+        <p>Organiza el funcionamiento de la peluquería en cuatro pasos simples.</p>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-6 col-lg-3">
+            <div class="step-card">
+                <span>1</span>
+                <h5>Registrar cliente</h5>
+                <p>Guarda los datos básicos y medios de contacto.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="step-card">
+                <span>2</span>
+                <h5>Definir servicio</h5>
+                <p>Configura precio, duración y descripción del servicio.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="step-card">
+                <span>3</span>
+                <h5>Asignar estilista</h5>
+                <p>Selecciona el profesional según especialidad y horario.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+            <div class="step-card">
+                <span>4</span>
+                <h5>Agendar cita</h5>
+                <p>Registra fecha y hora para completar la atención.</p>
+            </div>
+        </div>
+
+    </div>
+</section>

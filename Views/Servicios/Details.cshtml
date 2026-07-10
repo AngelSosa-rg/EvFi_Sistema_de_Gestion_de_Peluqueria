@@ -1,0 +1,82 @@
+@model EvFi_Sistema_de_Gestión_de_Peluquería.Models.ServiciosModel
+
+@{
+    ViewData["Title"] = "Detalle de Servicio";
+}
+
+<div class="page-header mb-4">
+    <div>
+        <h1>Detalle de Servicio</h1>
+        <p class="text-muted mb-0">
+            Información completa del servicio registrado.
+        </p>
+    </div>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Volver
+    </a>
+</div>
+
+<div class="details-card">
+
+    <div class="details-title mb-4">
+        <h4>Información del servicio</h4>
+        <span>Servicio N.º @Model.ServicioId</span>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-6">
+            <div class="info-box">
+                <small>Nombre</small>
+                <h5>@Model.Nombre</h5>
+                <p>Servicio disponible en la peluquería.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="info-box">
+                <small>Precio</small>
+                <h5>$@Model.Precio.ToString("0.00")</h5>
+                <p>Valor establecido para este servicio.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="info-box">
+                <small>Duración</small>
+                <h5>@Model.Duracion minutos</h5>
+                <p>Tiempo aproximado de atención.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="info-box">
+                <small>Descripción</small>
+                <h5>
+                    @if (!string.IsNullOrWhiteSpace(Model.Descripcion))
+                    {
+                        @Model.Descripcion
+                    }
+                    else
+                    {
+                        <span>Sin descripción</span>
+                    }
+                </h5>
+                <p>Detalle informativo del servicio.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="mt-4 d-flex gap-2">
+        <a asp-action="Edit" asp-route-id="@Model.ServicioId" class="btn btn-warning">
+            Editar servicio
+        </a>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Volver al listado
+        </a>
+    </div>
+
+</div>

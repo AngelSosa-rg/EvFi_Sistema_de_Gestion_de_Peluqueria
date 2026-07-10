@@ -1,0 +1,60 @@
+@model EvFi_Sistema_de_Gestión_de_Peluquería.Models.CitasModel
+
+@{
+    ViewData["Title"] = "Eliminar Cita";
+}
+
+<div class="page-header mb-4">
+    <div>
+        <h1>Eliminar Cita</h1>
+        <p class="text-muted mb-0">
+            Confirma si deseas eliminar esta cita del sistema.
+        </p>
+    </div>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Volver
+    </a>
+</div>
+
+<div class="delete-card">
+    <div class="alert alert-danger rounded-4">
+        <strong>Atención:</strong> esta acción eliminará la cita de forma permanente.
+    </div>
+
+    <dl class="row mb-0">
+        <dt class="col-sm-3">Cliente</dt>
+        <dd class="col-sm-9">
+            @(Model.Cliente != null ? Model.Cliente.Nombre : "Cliente no asignado")
+        </dd>
+
+        <dt class="col-sm-3">Estilista</dt>
+        <dd class="col-sm-9">
+            @(Model.Estilista != null ? Model.Estilista.Nombre : "Estilista no asignado")
+        </dd>
+
+        <dt class="col-sm-3">Servicio</dt>
+        <dd class="col-sm-9">
+            @(Model.Servicio != null ? Model.Servicio.Nombre : "Servicio no asignado")
+        </dd>
+
+        <dt class="col-sm-3">Fecha y hora</dt>
+        <dd class="col-sm-9">
+            @Model.Fecha.ToString("dd/MM/yyyy HH:mm")
+        </dd>
+    </dl>
+
+    <form asp-action="Delete" class="delete-form mt-4">
+        <input type="hidden" asp-for="CitaId" />
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-danger">
+                Eliminar cita
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Cancelar
+            </a>
+        </div>
+    </form>
+</div>

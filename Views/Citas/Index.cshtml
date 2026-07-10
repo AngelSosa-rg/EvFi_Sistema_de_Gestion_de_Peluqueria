@@ -1,0 +1,84 @@
+@model IEnumerable<EvFi_Sistema_de_Gestión_de_Peluquería.Models.CitasModel>
+
+@{
+    ViewData["Title"] = "Gestión de Citas";
+}
+
+<div class="page-header mb-4">
+    <div>
+        <h1>Gestión de Citas</h1>
+        <p class="text-muted mb-0">
+            Consulta y administra las citas agendadas entre clientes, estilistas y servicios.
+        </p>
+    </div>
+
+    <a asp-action="Create" class="btn btn-primary">
+        + Nueva cita
+    </a>
+</div>
+
+<div class="card shadow-sm border-0 rounded-4">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Cliente</th>
+                    <th>Estilista</th>
+                    <th>Servicio</th>
+                    <th>Fecha y hora</th>
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <strong>
+                                    @(item.Cliente != null ? item.Cliente.Nombre : "Cliente no asignado")
+                                </strong>
+                            </td>
+
+                            <td>
+                                @(item.Estilista != null ? item.Estilista.Nombre : "Estilista no asignado")
+                            </td>
+
+                            <td>
+                                @(item.Servicio != null ? item.Servicio.Nombre : "Servicio no asignado")
+                            </td>
+
+                            <td>
+                                @item.Fecha.ToString("dd/MM/yyyy HH:mm")
+                            </td>
+
+                            <td class="text-center">
+                                <a asp-action="Edit" asp-route-id="@item.CitaId" class="btn btn-warning btn-sm">
+                                    Editar
+                                </a>
+
+                                <a asp-action="Details" asp-route-id="@item.CitaId" class="btn btn-secondary btn-sm">
+                                    Detalles
+                                </a>
+
+                                <a asp-action="Delete" asp-route-id="@item.CitaId" class="btn btn-danger btn-sm">
+                                    Eliminar
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="5" class="text-center py-4 text-muted">
+                            No hay citas registradas.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
